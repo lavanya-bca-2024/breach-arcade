@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Verify Forensics & Tests on Save",
+  "description": "Checks syntax, updates unit/property-based tests, and enforces .kiro/steering/product.md whenever source files are saved.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/**/*"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the saved changes against .kiro/steering/product.md. Ensure clean syntax, keep the zero-backend browser architecture intact, and update or run unit and property-based tests (PBT) if core PII extraction or password entropy logic changed."
+  }
+}

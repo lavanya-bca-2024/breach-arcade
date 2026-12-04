@@ -1,0 +1,609 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE — dark indigo-obsidian surface
+═══════════════════════════════════════════════════════════════ */
+@layer base {
+  html,
+  body {
+    @apply bg-arcade-bg text-white;
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar        { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track  { background: #070612; }
+  ::-webkit-scrollbar-thumb  { background: #a855f744; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #a855f799; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   COMPONENTS
+═══════════════════════════════════════════════════════════════ */
+@layer components {
+
+  /* ── Neon text-shadow utilities ─────────────────────────────── */
+  .glow-cyan    { text-shadow: 0 0 8px #00f5ff, 0 0 16px #00f5ff66; }
+  .glow-emerald { text-shadow: 0 0 8px #10b981, 0 0 16px #10b98166; }
+  .glow-crimson { text-shadow: 0 0 8px #ff2d55, 0 0 16px #ff2d5566; }
+  .glow-violet  { text-shadow: 0 0 8px #a855f7, 0 0 16px #a855f766; }
+  .glow-magenta { text-shadow: 0 0 8px #ff2e93, 0 0 16px #ff2e9366; }
+
+  .neon-cyan    { text-shadow: 0 0 6px #00f5ff,  0 0 14px #00f5ffaa,  0 0 28px #00f5ff44; }
+  .neon-green   { text-shadow: 0 0 6px #10b981,  0 0 14px #10b981aa,  0 0 28px #10b98144; }
+  .neon-pink    { text-shadow: 0 0 6px #ff2d55,  0 0 14px #ff2d55aa,  0 0 28px #ff2d5544; }
+  .neon-amber   { text-shadow: 0 0 6px #fbbf24,  0 0 14px #fbbf24aa,  0 0 28px #fbbf2444; }
+  .neon-violet  { text-shadow: 0 0 6px #a855f7,  0 0 14px #a855f7aa,  0 0 28px #a855f744; }
+  .neon-magenta { text-shadow: 0 0 6px #ff2e93,  0 0 14px #ff2e93aa,  0 0 28px #ff2e9344; }
+
+  /* ── Animated dual-glow title ───────────────────────────────── */
+  /*
+   * .title-breach-arcade
+   * Authentic cyber-security palette: Electric Cyber Cyan #00f5ff ↔ Matrix
+   * Terminal Green #00ff88, with a deep-indigo/violet underglow #7c3aed.
+   * Uses background-clip text for the gradient colour shift, layered on an
+   * animated drop-shadow glow that pulses between the two accent hues.
+   */
+  .title-breach-arcade {
+    font-family: ui-monospace, monospace;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #00f5ff 0%, #00ff88 50%, #00f5ff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: title-shimmer 4s linear infinite, title-glow-pulse 3s ease-in-out infinite;
+  }
+  @keyframes title-shimmer {
+    0%   { background-position: 0%   center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes title-glow-pulse {
+    0%, 100% {
+      filter:
+        drop-shadow(0 0  8px #00f5ffcc)
+        drop-shadow(0 0 24px #00f5ff55)
+        drop-shadow(0 0 40px #7c3aed44);
+    }
+    50% {
+      filter:
+        drop-shadow(0 0 12px #00ff88cc)
+        drop-shadow(0 0 32px #00ff8855)
+        drop-shadow(0 0 48px #7c3aed66);
+    }
+  }
+
+  /* ── Mascot float animation ─────────────────────────────────── */
+  .animate-float {
+    animation: mascot-float 3.2s ease-in-out infinite;
+  }
+  @keyframes mascot-float {
+    0%,  100% { transform: translateY(0px);   }
+    50%        { transform: translateY(-8px);  }
+  }
+
+  /* ── CRT scanline + dot-grid overlay ───────────────────────── */
+  .crt-bg {
+    position: relative;
+    background-image:
+      linear-gradient(
+        to bottom,
+        transparent 94%,
+        rgba(168, 85, 247, 0.03) 100%
+      );
+    background-size: 100% 48px;
+  }
+  .crt-bg::before {
+    content: '';
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(168, 85, 247, 0.018) 3px,
+        rgba(168, 85, 247, 0.018) 4px
+      ),
+      radial-gradient(circle, rgba(168, 85, 247, 0.055) 1px, transparent 1px),
+      repeating-linear-gradient(
+        to right,
+        transparent 0px,
+        transparent 63px,
+        rgba(255, 46, 147, 0.025) 63px,
+        rgba(255, 46, 147, 0.025) 64px
+      );
+    background-size: 100% 4px, 32px 32px, 64px 100%;
+    animation: scanline-drift 12s linear infinite;
+  }
+  @keyframes scanline-drift {
+    0%   { background-position: 0 0, 0 0, 0 0; }
+    100% { background-position: 0 48px, 0 0, 0 0; }
+  }
+  .crt-bg > * { position: relative; z-index: 1; }
+
+  /* ── Arcade marquee header badge ────────────────────────────── */
+  .arcade-badge {
+    display: inline-block;
+    font-family: ui-monospace, monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #a855f7;
+    border: 1px solid #a855f755;
+    border-radius: 4px;
+    padding: 3px 10px;
+    background: rgba(168, 85, 247, 0.07);
+    box-shadow: 0 0 8px #a855f733, inset 0 0 6px #a855f711;
+    animation: badge-flicker 6s infinite;
+  }
+  @keyframes badge-flicker {
+    0%, 95%, 100% { opacity: 1; }
+    96%           { opacity: 0.6; }
+    97%           { opacity: 1; }
+    98%           { opacity: 0.75; }
+    99%           { opacity: 1; }
+  }
+
+  /* ── System status pill ─────────────────────────────────────── */
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: ui-monospace, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #10b981;
+    border: 1px solid #10b98144;
+    border-radius: 100px;
+    padding: 3px 10px;
+    background: rgba(16, 185, 129, 0.06);
+  }
+  .status-pill-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 6px #10b981;
+    animation: dot-blink 2s ease-in-out infinite;
+  }
+  @keyframes dot-blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+
+  /* ── Threat level badge ─────────────────────────────────────── */
+  .threat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-weight: 700;
+    animation: threat-ticker 3s ease-in-out infinite;
+  }
+  .threat-badge-critical {
+    color: #ff2e93;
+    border: 1px solid #ff2e9377;
+    background: rgba(255, 46, 147, 0.1);
+    box-shadow: 0 0 10px #ff2e9344, inset 0 0 8px #ff2e9311;
+  }
+  .threat-badge-elevated {
+    color: #fbbf24;
+    border: 1px solid #fbbf2477;
+    background: rgba(251, 191, 36, 0.1);
+    box-shadow: 0 0 10px #fbbf2444, inset 0 0 8px #fbbf2411;
+  }
+  .threat-badge-secure {
+    color: #10b981;
+    border: 1px solid #10b98177;
+    background: rgba(16, 185, 129, 0.1);
+    box-shadow: 0 0 10px #10b98144, inset 0 0 8px #10b98111;
+  }
+  @keyframes threat-ticker {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.75; }
+  }
+
+  /* ── Elevated surface card ──────────────────────────────────── */
+  .arcade-card {
+    background: #110e24;
+    border: 1px solid #a855f733;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 0 24px #a855f711;
+  }
+
+  /* ── Feature preview cards ──────────────────────────────────── */
+  .feature-card {
+    @apply rounded-lg p-4 font-mono text-sm;
+    background: #110e24;
+    border-width: 1px;
+    border-style: solid;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .feature-card:hover { transform: translateY(-2px); }
+
+  .feature-card-cyan {
+    border-color: #00f5ff44;
+    box-shadow: 0 0 10px #00f5ff18;
+  }
+  .feature-card-cyan:hover   { box-shadow: 0 0 20px #00f5ff44; }
+
+  .feature-card-green {
+    border-color: #10b98144;
+    box-shadow: 0 0 10px #10b98118;
+  }
+  .feature-card-green:hover  { box-shadow: 0 0 20px #10b98144; }
+
+  .feature-card-amber {
+    border-color: #fbbf2444;
+    box-shadow: 0 0 10px #fbbf2418;
+  }
+  .feature-card-amber:hover  { box-shadow: 0 0 20px #fbbf2444; }
+
+  /* ── HUD stat card ──────────────────────────────────────────── */
+  .hud-stat {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 18px;
+    background: #110e24;
+    border-radius: 8px;
+    border: 1px solid rgba(168, 85, 247, 0.22);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    animation: fadeSlideUp 0.5s ease both;
+  }
+  .hud-stat:hover {
+    border-color: rgba(168, 85, 247, 0.5);
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.15);
+  }
+
+  /* ── Entropy / readiness progress bar ──────────────────────── */
+  .entropy-bar-track {
+    width: 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .entropy-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── PII category pill badges ───────────────────────────────── */
+  .pii-pill {
+    display: inline-block;
+    font-family: ui-monospace, monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    padding: 1px 5px;
+    margin: 0 1px;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .pii-pill-name {
+    color: #a855f7;
+    border: 1px solid #a855f788;
+    background: rgba(168, 85, 247, 0.1);
+    box-shadow: 0 0 6px #a855f744;
+  }
+  .pii-pill-location {
+    color: #10b981;
+    border: 1px solid #10b98188;
+    background: rgba(16, 185, 129, 0.1);
+    box-shadow: 0 0 6px #10b98144;
+  }
+  .pii-pill-email {
+    color: #ff2e93;
+    border: 1px solid #ff2e9388;
+    background: rgba(255, 46, 147, 0.1);
+    box-shadow: 0 0 6px #ff2e9344;
+  }
+  .pii-pill-phone {
+    color: #fbbf24;
+    border: 1px solid #fbbf2488;
+    background: rgba(251, 191, 36, 0.1);
+    box-shadow: 0 0 6px #fbbf2444;
+  }
+  .pii-pill-institution {
+    color: #00f5ff;
+    border: 1px solid #00f5ff88;
+    background: rgba(0, 245, 255, 0.08);
+    box-shadow: 0 0 6px #00f5ff44;
+  }
+  .pii-pill-default {
+    color: #9ca3af;
+    border: 1px solid #9ca3af55;
+    background: rgba(156, 163, 175, 0.08);
+  }
+
+  /* ── Phishing clue highlight pill ──────────────────────────── */
+  .phish-clue {
+    display: inline;
+    color: #ff2e93;
+    font-weight: 700;
+    background: rgba(255, 46, 147, 0.12);
+    border-radius: 3px;
+    padding: 1px 4px;
+    box-shadow: 0 0 8px #ff2e9366;
+    border-bottom: 1px solid #ff2e9377;
+  }
+
+  /* ── Wave status banners ────────────────────────────────────── */
+  .wave-banner-breach {
+    display: inline-block;
+    font-family: ui-monospace, monospace;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    font-size: 0.85rem;
+    color: #ff2e93;
+    border: 1px solid #ff2e9388;
+    border-radius: 6px;
+    padding: 6px 16px;
+    background: rgba(255, 46, 147, 0.12);
+    box-shadow: 0 0 16px #ff2e9344, inset 0 0 10px #ff2e9311;
+    animation: pulse-glow-magenta 1.4s ease-in-out infinite;
+  }
+  .wave-banner-held {
+    display: inline-block;
+    font-family: ui-monospace, monospace;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    font-size: 0.85rem;
+    color: #10b981;
+    border: 1px solid #10b98188;
+    border-radius: 6px;
+    padding: 6px 16px;
+    background: rgba(16, 185, 129, 0.1);
+    box-shadow: 0 0 16px #10b98144, inset 0 0 10px #10b98111;
+    animation: pulse-glow-emerald 2s ease-in-out infinite;
+  }
+
+  /* ── Analyze button ─────────────────────────────────────────── */
+  .btn-analyze {
+    position: relative;
+    padding: 10px 24px;
+    font-family: ui-monospace, monospace;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #070612;
+    background: #a855f7;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    animation: analyze-pulse 2.4s ease-in-out infinite;
+    box-shadow: 0 0 0 1px #a855f7, 0 0 12px #a855f766;
+  }
+  .btn-analyze::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #a855f7, #ff2e93, #fbbf24, #10b981, #a855f7);
+    background-size: 300% 300%;
+    z-index: -1;
+    animation: gradient-border 3s linear infinite;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .btn-analyze:hover::before { opacity: 1; }
+  .btn-analyze:hover {
+    background: #ff2e93;
+    color: #070612;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px #ff2e9399, 0 0 0 1px #ff2e93;
+    animation: none;
+  }
+  .btn-analyze:active {
+    transform: translateY(0px) scale(0.97);
+    box-shadow: 0 1px 8px #a855f766;
+  }
+  .btn-analyze:disabled {
+    @apply opacity-50 cursor-not-allowed;
+    animation: none;
+    box-shadow: none;
+    transform: none;
+  }
+  @keyframes analyze-pulse {
+    0%, 100% { box-shadow: 0 0 6px #a855f755,  0 0 0 1px #a855f7; }
+    50%       { box-shadow: 0 0 22px #a855f7cc, 0 0 40px #a855f744, 0 0 0 1px #a855f7; }
+  }
+  @keyframes gradient-border {
+    0%   { background-position: 0%   50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0%   50%; }
+  }
+
+  /* ── Live Threat Telemetry panel ────────────────────────────── */
+
+  /* Outer container */
+  .telemetry-panel {
+    background: #110e24;
+    border: 1px solid #a855f733;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 0 20px #a855f70d;
+    animation: fadeSlideUp 0.4s ease both;
+  }
+  .telemetry-panel-title {
+    font-family: ui-monospace, monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #a855f7;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0.75rem;
+  }
+  .telemetry-panel-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, #a855f744, transparent);
+  }
+
+  /* Threat vector breakdown bars */
+  .tvec-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .tvec-label {
+    font-family: ui-monospace, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    width: 9rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tvec-bar-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .tvec-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .tvec-count {
+    font-family: ui-monospace, monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    min-width: 1.25rem;
+    text-align: right;
+  }
+
+  /* Combat / breach log terminal */
+  .breach-log {
+    background: rgba(7, 6, 18, 0.8);
+    border: 1px solid #a855f722;
+    border-radius: 6px;
+    padding: 8px 10px;
+    height: 7.5rem;         /* ~5 lines */
+    overflow-y: auto;
+    font-family: ui-monospace, monospace;
+    font-size: 0.6rem;
+    line-height: 1.6;
+    color: #6b7280;
+    scroll-behavior: smooth;
+  }
+  .breach-log::-webkit-scrollbar       { width: 3px; }
+  .breach-log::-webkit-scrollbar-track { background: transparent; }
+  .breach-log::-webkit-scrollbar-thumb { background: #a855f744; border-radius: 2px; }
+
+  .blog-entry {
+    display: flex;
+    gap: 6px;
+    animation: fadeSlideUp 0.25s ease both;
+  }
+  .blog-ts   { color: #4b5563; flex-shrink: 0; }
+  .blog-hit  { color: #ff2e93; }
+  .blog-block{ color: #10b981; }
+  .blog-info { color: #a855f7; }
+  .blog-warn { color: #fbbf24; }
+
+  /* Before vs. After delta strip */
+  .delta-strip {
+    display: flex;
+    align-items: stretch;
+    gap: 1px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #a855f722;
+  }
+  .delta-before {
+    flex: 1;
+    padding: 8px 12px;
+    background: rgba(255, 46, 147, 0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .delta-after {
+    flex: 1;
+    padding: 8px 12px;
+    background: rgba(16, 185, 129, 0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .delta-divider {
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, #a855f755, transparent);
+    flex-shrink: 0;
+    align-self: stretch;
+  }
+  .delta-label {
+    font-family: ui-monospace, monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6b7280;
+  }
+  .delta-value {
+    font-family: ui-monospace, monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .delta-sub {
+    font-family: ui-monospace, monospace;
+    font-size: 0.55rem;
+    color: #6b7280;
+  }
+
+  /* ── Keyframe library ───────────────────────────────────────── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.6; }
+  }
+  @keyframes pulse-glow-magenta {
+    0%, 100% { box-shadow: 0 0 10px #ff2e9344; }
+    50%       { box-shadow: 0 0 24px #ff2e93cc, 0 0 48px #ff2e9344; }
+  }
+  @keyframes pulse-glow-emerald {
+    0%, 100% { box-shadow: 0 0 10px #10b98144; }
+    50%       { box-shadow: 0 0 24px #10b981cc, 0 0 48px #10b98144; }
+  }
+  @keyframes pulse-glow-crimson {
+    0%, 100% { box-shadow: 0 0 10px #ff2d5544; }
+    50%       { box-shadow: 0 0 24px #ff2d55cc, 0 0 48px #ff2d5544; }
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Scaffold project structure and install dependencies": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233189734
+      },
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233267168
+      },
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796235267863
+      }
+    ],
+    "2.1 Create `src/data/cities.js` exporting an array of at least 500 city and country name strings (lowercase for matching).": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233189890
+      },
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796235275903
+      },
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796236768384
+      },
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796236797443
+      },
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796238206042
+      }
+    ],
+    "2.2 Create `src/data/institutions.js` exporting an array of at least 200 college and university name strings.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233189976
+      },
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796235286267
+      },
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796236777737
+      },
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796236804646
+      },
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796238219111
+      }
+    ],
+    "2.3 Create `src/data/hobbies.js` exporting an array of at least 100 hobby and interest keyword strings.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233190069
+      },
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796235303724
+      },
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796236783489
+      },
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796236831862
+      },
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796238231087
+      }
+    ],
+    "2.4 Create `src/data/commonPasswords.js` exporting a `Set` (or array exported as a `Set`) of at least 10,000 common password strings.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233190254
+      },
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796235313968
+      },
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796236789187
+      },
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796236853398
+      },
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796238248270
+      }
+    ],
+    "2.5 Create `src/data/wordlist.js` exporting an array of at least 1,000 lowercase word strings for passphrase generation.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233190456
+      },
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796235333613
+      },
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796236858787
+      },
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796238276951
+      }
+    ],
+    "3.1 Implement `src/engine/piiExtractor.js` exporting `extractPII(bioText)`.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233190620
+      },
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796238320516
+      }
+    ],
+    "4.1 Implement `src/engine/entropyAnalyzer.js` exporting `analyzeEntropy(password)`.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233190825
+      }
+    ],
+    "5.1 Implement `src/engine/personalizedAttack.js` exporting `scorePassword(password, piiClues, entropyResult)`.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233191054
+      }
+    ],
+    "5.2 Implement `src/engine/passphraseGenerator.js` exporting `generatePassphrase()`.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233191303
+      }
+    ],
+    "6. Checkpoint — Verify engine modules": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233191569
+      }
+    ],
+    "7.1 Implement `src/utils/redaction.js` exporting `buildRedactedBio(bioInput, piiClues)`.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233191770
+      }
+    ],
+    "7.2 Implement `src/utils/phishingTemplate.js` exporting `buildPhishingEmail(piiClues)`.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233192104
+      }
+    ],
+    "8.1 Implement `src/context/AnalysisContext.jsx` with `useReducer` handling actions: `SET_BIO`, `SET_PASSWORD`, `LOAD_PERSONA`, `RUN_ANALYSIS`, `ANALYSIS_DONE`, `ANALYSIS_ERROR`, `RETEST_WITH_ARMOR`.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233192540
+      }
+    ],
+    "8.2 Implement `src/hooks/useAnalysis.js` as a convenience hook that calls `useContext(AnalysisContext)` and throws if used outside the provider.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233192964
+      }
+    ],
+    "9.1 Implement `src/game/entities/Core.js` with a `drawCore(ctx, cx, cy, timestamp)` function that renders concentric neon-cyan circles with a pulsing glow (alpha via `Math.sin(timestamp / 600)`).": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233193279
+      }
+    ],
+    "9.2 Implement `src/game/entities/Shield.js` with a `drawShield(ctx, cx, cy, radius, integrity)` function that draws an arc spanning `integrity / 100 * 2π` radians, interpolating color cyan → emerald → crimson as integrity falls.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233193673
+      }
+    ],
+    "9.3 Implement `src/game/entities/HackerBot.js` as a class with constructor `(id, clue, startX, startY, speed, hp, fireInterval)`, properties `x`, `y`, `label`, `lastFired`, and methods `move(cx, cy)` and `shouldFire(now)`.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233194015
+      }
+    ],
+    "9.4 Implement `src/game/entities/Projectile.js` as a class with constructor `(id, x, y, vx, vy, damage)`, method `move()`, and `draw(ctx)` as a 4px neon crimson circle.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233194324
+      }
+    ],
+    "9.5 Implement `src/game/audio/SoundManager.js` as a class with `enable()`, `disable()`, `playSpawn()`, `playImpact()`, and `playBreach()` methods.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233194703
+      }
+    ],
+    "10.1 Implement `src/game/GameLoop.js` as a class with `start()`, `pause()`, `resume()`, `reset(newGameState)`, and `stop()` methods.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233195068
+      }
+    ],
+    "10.2 Wire spawn logic: given `piiClues` and `attackResult.matched_clues`, spawn one `HackerBot` per distinct PII_Clue and one per detected password weakness pattern; place each at a random point on the canvas perimeter.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233195483
+      }
+    ],
+    "11.1 Implement `src/components/InputPanel.jsx`.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233195800
+      }
+    ],
+    "11.2 Implement `src/components/ArcadeCanvas.jsx`.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233196164
+      }
+    ],
+    "11.3 Implement `src/components/PhishingPreview.jsx`.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233196565
+      }
+    ],
+    "11.4 Implement `src/components/ArmorPanel.jsx`.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233196716
+      }
+    ],
+    "12.1 Update `src/App.jsx` to wrap the application in `<AnalysisProvider>` and render the full layout: `InputPanel` always visible; `ArcadeCanvas`, `PhishingPreview`, and `ArmorPanel` conditionally rendered when `status === 'done'`.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233197055
+      }
+    ],
+    "12.2 Apply global Tailwind styles: set `bg-arcade-bg` on the root, use `font-mono` for all telemetry values, apply the neon color tokens throughout panels consistent with the design palette.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233197436
+      }
+    ],
+    "13. Checkpoint — Verify full application renders and engines are wired": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233197786
+      }
+    ],
+    "14.1 Extend `src/engine/piiExtractor.test.js` with property tests.": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233198190
+      }
+    ],
+    "15. Final checkpoint — Full test suite and production build": [
+      {
+        "executionId": "c013dd0c-4c61-4f28-9f34-c47e0946e9b4",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796233198554
+      }
+    ],
+    "2. Create static data files": [
+      {
+        "executionId": "92026e84-99ed-406d-9740-3f851158ed63",
+        "chatSessionId": "sess_9752af23-7a9f-49b8-a154-0ae2e5c12644",
+        "timestamp": 1796238277004
+      }
+    ]
+  }
+}
